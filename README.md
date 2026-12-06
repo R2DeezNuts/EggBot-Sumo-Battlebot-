@@ -1,24 +1,43 @@
-# Proxecto Battlebot · Equipo Eggbots
+# EggBot
 
-Este repositorio reúne o deseño, o software e a documentación do noso BattleBot. A [web de Eggbots](https://battlebots.robotica.gal/Eggbots/) recolle a documentación completa do proxecto.
+<p align="center">
+  <img src="web/assets/img/Eggbots.jpg" alt="Logo del equipo Eggbots" width="150">
+</p>
 
-## Equipo
-O equipo está formado por:
-- **Enrique Comesaña Figueroa**: Coordinador e responsable do deseño de hardware e da construción.
-- **Juan José Prado Neira**: Responsable do deseño e da implementación do software.
-- **Marcos Fernández González**: Responsable da web e da documentación.
-- **Javier Rego Bargos**: Responsable do deseño mecánico e electrónico.
+<p align="center">
+  Robot sumo autónomo diseñado para detectar al rival, atacar y mantenerse dentro del dohyo.
+  <br>
+  <strong>ESP32 · Arduino · PlatformIO</strong>
+</p>
 
-## Estrutura do repositorio
+<p align="center">
+  <img src="web/assets/fotos/battlebot.jpg" alt="Montaje del robot EggBot con su placa ESP32" width="420">
+</p>
 
-O repositorio organízase en:
-- ***README.md***: Este ficheiro.
-- ***web***: Código fonte da web do proxecto.
-- ***electronica***: Deseño dos circuítos de control e das placas.
-- ***mecanica***: Deseño da estrutura do robot e planos de fabricación.
-- ***software***: Software do robot.
-- ***.gitlab-ci.yml***: Proceso de publicación da web.
+[Web del proyecto](https://battlebots.robotica.gal/Eggbots/) · [Lista de componentes](https://docs.google.com/spreadsheets/d/1ZMKZPNqryC1lRq46kaxvph4U0cHYfyVd0BvwiHCcG7o/edit?usp=sharing)
 
-## Compoñentes
+## El robot
 
-Consulta a [lista de compoñentes](https://docs.google.com/spreadsheets/d/1ZMKZPNqryC1lRq46kaxvph4U0cHYfyVd0BvwiHCcG7o/edit?usp=sharing) para ver o material empregado.
+El firmware del ESP32 combina cuatro sensores para localizar al oponente con dos sensores de borde para evitar salir del dohyo. Según las lecturas, el robot busca, ataca o ejecuta una maniobra de escape; un interruptor controla el arranque y la parada.
+
+## Firmware
+
+El proyecto de PlatformIO está en [`SUMO_COMBATE/`](SUMO_COMBATE/). Con PlatformIO Core instalado, compila, carga y abre el monitor serie con:
+
+```bash
+cd SUMO_COMBATE
+pio run -e esp32dev
+pio run -e esp32dev -t upload
+pio device monitor -b 115200
+```
+
+Consulta el [mapa de pines](SUMO_COMBATE/PINES.md) antes de conectar los sensores y motores.
+
+## Diseño
+
+| Carpeta | Contenido |
+| --- | --- |
+| [`SUMO_COMBATE/`](SUMO_COMBATE/) | Firmware y configuración de PlatformIO |
+| [`electronica/`](electronica/) | Esquemas, placas y archivos de fabricación |
+| [`mecanica/`](mecanica/) | Diseño mecánico y modelos del chasis |
+| [`web/`](web/) | Sitio y documentación del equipo |
